@@ -1,14 +1,9 @@
 package com.alana.kanban.view;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.widget.*;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,7 +14,7 @@ import com.alana.kanban.model.Item;
 public class DetalhesActivity extends AppCompatActivity {
 
     private EditText edtTitulo, edtDescricao;
-    private Spinner spinnerStatus;
+    private Spinner spinnerStatus, spinnerMembro;
     private ImageView imgPreview;
     private Button btnSalvar, btnExcluir;
 
@@ -36,17 +31,20 @@ public class DetalhesActivity extends AppCompatActivity {
         edtTitulo = findViewById(R.id.edtTitulo);
         edtDescricao = findViewById(R.id.edtDescricao);
         spinnerStatus = findViewById(R.id.spinnerStatus);
+        spinnerMembro = findViewById(R.id.spinnerMembro);
         imgPreview = findViewById(R.id.imgPreview);
         btnSalvar = findViewById(R.id.btnSalvar);
         btnExcluir = findViewById(R.id.btnExcluir);
 
         itemController = new ItemController(getApplicationContext());
 
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
-                R.array.status_array, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,R.array.status_array, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerStatus.setAdapter(adapter);
 
+        ArrayAdapter<CharSequence> adaptar = ArrayAdapter.createFromResource(this, R.array.membro_array, android.R.layout.simple_spinner_item);
+        adaptar.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerMembro.setAdapter(adaptar);
 
         tarefaId = getIntent().getIntExtra("tarefa_id", -1);
         if (tarefaId == -1) {
@@ -63,7 +61,6 @@ public class DetalhesActivity extends AppCompatActivity {
         }
 
         carregarDados();
-
         btnSalvar.setOnClickListener(v -> salvar());
         btnExcluir.setOnClickListener(v -> confirmarExcluir());
     }
@@ -81,10 +78,24 @@ public class DetalhesActivity extends AppCompatActivity {
         }
     }
 
+    private void carregarMembro() {
+        edtTitulo.setText(item.getTitulo());
+        edtDescricao.setText(item.getDescricao());
+
+        String[] statusArray = getResources().getStringArray(R.array.membro_array);
+        for (int i = 0; i < statusArray.length; i++) {
+            if (statusArray[i].equals(item.getStatus())) {
+                spinnerStatus.setSelection(i);
+                break;
+            }
+        }
+    }
+
     private void salvar() {
         String titulo = edtTitulo.getText().toString().trim();
         String descricao = edtDescricao.getText().toString().trim();
         String status = spinnerStatus.getSelectedItem().toString();
+        String membro = spinnerMembro.getSelectedItem().toString();
 
         if (titulo.isEmpty()) {
             Toast.makeText(this, "Digite um título", Toast.LENGTH_SHORT).show();
@@ -94,7 +105,7 @@ public class DetalhesActivity extends AppCompatActivity {
         item.setTitulo(titulo);
         item.setDescricao(descricao);
         item.setStatus(status);
-
+        item.setStatus(membro);
         itemController.atualizar(item);
 
         Toast.makeText(this, "Tarefa atualizada!", Toast.LENGTH_SHORT).show();
@@ -102,9 +113,7 @@ public class DetalhesActivity extends AppCompatActivity {
     }
 
     private void confirmarExcluir() {
-        new AlertDialog.Builder(this)
-                .setTitle("Excluir tarefa")
-                .setMessage("Tem certeza que deseja excluir esta tarefa?")
+        new AlertDialog.Builder(this).setTitle("Excluir tarefa").setMessage("Tem certeza que deseja excluir esta tarefa?")
                 .setPositiveButton("Sim", (dialog, which) -> {
                     itemController.deletar(item.getId());
                     Toast.makeText(this, "Tarefa excluída", Toast.LENGTH_SHORT).show();

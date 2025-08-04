@@ -1,9 +1,16 @@
 <resources>
 
     <string name="app_name" translatable="false">Kanban</string>
+    <string name="excluir">Excluir</string>
+    <string name="salvar">Salvar</string>
+    <string name="descri_o">Descrição</string>
+    <string name="t_tulo">Título</string>
     <string-array name="status_array">
         <item>A FAZER</item>
         <item>EM ANDAMENTO</item>
         <item>CONCLUÍDO</item>
     </string-array>
+    <string name="membro_array">
+        <item></item>
+    </string>
 </resources>

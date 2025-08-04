@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.alana.kanban.R;
+import com.alana.kanban.controller.DbController;
 import com.alana.kanban.controller.ItemController;
 import com.alana.kanban.model.Item;
 
@@ -23,6 +24,7 @@ public class NovaTarefaActivity extends AppCompatActivity {
     ImageView imgPreview;
     Uri imagemUri;
     ItemController db;
+    private DbController dbController;
     final int REQUEST_IMAGE_CAPTURE = 1;
     private static final int PICK_IMAGE_REQUEST = 1;
     private static final int CAMERA_REQUEST = 2;
@@ -40,6 +42,7 @@ public class NovaTarefaActivity extends AppCompatActivity {
         Button btnCamera = findViewById(R.id.btnCamera);
         Button btnSelecionarImagem = findViewById(R.id.btnSelecionarImagem);
         Button btnVoltar = findViewById(R.id.btnVoltar);
+        dbController = new DbController(this);
 
         db = new ItemController(getApplicationContext());
 
@@ -66,12 +69,11 @@ public class NovaTarefaActivity extends AppCompatActivity {
 
     private void abrirCamera() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        startActivityForResult(intent, 1);
+        startActivityForResult(intent, 2);
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode,
-                                    @Nullable Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == RESULT_OK) {
@@ -110,9 +112,8 @@ public class NovaTarefaActivity extends AppCompatActivity {
         i.status = status;
         i.imagemUri = uri;
 
-        db.inserir(i);
+        dbController.inserir(i);
         Toast.makeText(this, "Tarefa salva!", Toast.LENGTH_SHORT).show();
         finish();
     }
-
 }

@@ -6,15 +6,17 @@ public class Item {
     public String titulo;
     public String descricao;
     public String status;
+    public String membro;
     public String imagemUri;
 
     public Item() {}
 
-    public Item(int id, String titulo, String descricao, String status, String imagemUri) {
+    public Item(int id, String titulo, String descricao, String status,String membro, String imagemUri) {
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
         this.status = status;
+        this.membro = membro;
         this.imagemUri = imagemUri;
     }
 
@@ -49,6 +51,10 @@ public class Item {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getMembro() { return membro; }
+
+    public void setMembro(String membro) { this.membro = membro; }
 
     public String getImagemUri() {
         return imagemUri;

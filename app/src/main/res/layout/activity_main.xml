@@ -32,86 +32,96 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingBottom="16dp">
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="377dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_height="wrap_content"
-                android:paddingEnd="8dp">
+                android:paddingEnd="4dp"
+                android:paddingStart="4dp"
+                android:background="@color/black_pink">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
                     android:text="A Fazer"
-                    android:textStyle="bold"
                     android:textColor="#000"
                     android:textSize="18sp"
-                    android:layout_marginBottom="4dp" />
+                    android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerAFazer"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="100dp"
+                    android:layout_height="161dp"
                     android:background="#FFFFFF"
+                    android:backgroundTint="@color/pink"
                     android:elevation="2dp"
+                    android:minHeight="100dp"
                     android:padding="4dp" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="377dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="4dp">
+                android:paddingEnd="4dp"
+                android:paddingStart="4dp"
+                android:background="@color/black_blue">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="377dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
                     android:text="Fazendo"
-                    android:textStyle="bold"
                     android:textColor="#000"
                     android:textSize="18sp"
-                    android:layout_marginBottom="4dp" />
+                    android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerAndamento"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="100dp"
+                    android:layout_width="377dp"
+                    android:layout_height="170dp"
                     android:background="#FFFFFF"
                     android:elevation="2dp"
-                    android:padding="4dp" />
+                    android:minHeight="100dp"
+                    android:padding="4dp"
+                    android:backgroundTint="@color/blue"/>
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="377dp"
                 android:layout_weight="1"
                 android:orientation="vertical"
+                android:paddingEnd="4dp"
+                android:paddingStart="4dp"
                 android:layout_height="wrap_content"
-                android:paddingStart="8dp">
 
+                android:background="@color/black_green">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
                     android:text="Concluído"
-                    android:textStyle="bold"
                     android:textColor="#000"
                     android:textSize="18sp"
-                    android:layout_marginBottom="4dp" />
+                    android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerConcluido"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="100dp"
+                    android:layout_width="377dp"
+                    android:layout_height="163dp"
                     android:background="#FFFFFF"
+                    android:backgroundTint="@color/green"
                     android:elevation="2dp"
+                    android:minHeight="100dp"
                     android:padding="4dp" />
             </LinearLayout>
+
+
         </LinearLayout>
     </ScrollView>
 

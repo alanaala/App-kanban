@@ -14,6 +14,7 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String TITULO = "titulo";
     public static final String DESCRICAO = "descricao";
     public static final String STATUS = "status";
+    public static final String MEMBRO = "membro";
     public static final String IMAGEM_URI = "imagemUri";
 
     public DbHelper(Context context) {
@@ -27,6 +28,7 @@ public class DbHelper extends SQLiteOpenHelper {
                 TITULO + " TEXT NOT NULL, " +
                 DESCRICAO + " TEXT, " +
                 STATUS + " TEXT NOT NULL, " +
+                MEMBRO + "TEXT NOT NULL, " +
                 IMAGEM_URI + " TEXT" +
                 ")";
         db.execSQL(sql);
