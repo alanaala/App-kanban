@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DbHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "Kanban.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     public static final String TABLE = "Item";
     public static final String ID = "id";
@@ -28,7 +28,7 @@ public class DbHelper extends SQLiteOpenHelper {
                 TITULO + " TEXT NOT NULL, " +
                 DESCRICAO + " TEXT, " +
                 STATUS + " TEXT NOT NULL, " +
-                MEMBRO + "TEXT NOT NULL, " +
+                MEMBRO + " TEXT NOT NULL, " +
                 IMAGEM_URI + " TEXT" +
                 ")";
         db.execSQL(sql);

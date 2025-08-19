@@ -1,9 +1,7 @@
 package com.alana.kanban.view;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,7 +19,6 @@ public class MainActivity extends AppCompatActivity {
     TarefaAdapter adapterAFazer, adapterAndamento, adapterConcluido;
     ItemController itemController;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,9 +28,10 @@ public class MainActivity extends AppCompatActivity {
         recyclerAndamento = findViewById(R.id.recyclerAndamento);
         recyclerConcluido = findViewById(R.id.recyclerConcluido);
 
-        findViewById(R.id.btnNovaTarefa).setOnClickListener(view -> {
-            startActivity(new Intent(MainActivity.this, NovaTarefaActivity.class));
-        });
+        findViewById(R.id.btnNovaTarefa).setOnClickListener(view ->
+                startActivity(new Intent(MainActivity.this, NovaTarefaActivity.class))
+        );
+
         itemController = new ItemController(getApplicationContext());
     }
 
@@ -44,7 +42,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void carregarListas() {
-
         List<Item> listaAFazer = itemController.buscarPorStatus("A FAZER");
         List<Item> listaAndamento = itemController.buscarPorStatus("EM ANDAMENTO");
         List<Item> listaConcluido = itemController.buscarPorStatus("CONCLUÍDO");

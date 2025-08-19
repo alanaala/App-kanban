@@ -1,5 +1,6 @@
 package com.alana.kanban.view;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -11,23 +12,23 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.alana.kanban.R;
-import com.alana.kanban.controller.DbController;
 import com.alana.kanban.controller.ItemController;
 import com.alana.kanban.model.Item;
 
 import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
 
 public class NovaTarefaActivity extends AppCompatActivity {
 
     EditText edtTitulo, edtDescricao;
-    Spinner spinnerStatus;
+    Spinner spinnerStatus, spinnerMembro;
     ImageView imgPreview;
+    Button btnSalvar, btnCamera, btnGaleria, btnVoltar;
     Uri imagemUri;
-    ItemController db;
-    private DbController dbController;
-    final int REQUEST_IMAGE_CAPTURE = 1;
-    private static final int PICK_IMAGE_REQUEST = 1;
-    private static final int CAMERA_REQUEST = 2;
+    ItemController itemController;
+
+    final int REQUEST_IMAGE_CAMERA = 1;
+    final int REQUEST_IMAGE_GALLERY = 2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,53 +38,62 @@ public class NovaTarefaActivity extends AppCompatActivity {
         edtTitulo = findViewById(R.id.edtTitulo);
         edtDescricao = findViewById(R.id.edtDescricao);
         spinnerStatus = findViewById(R.id.spinnerStatus);
+        spinnerMembro = findViewById(R.id.spinnerMembro);
         imgPreview = findViewById(R.id.imgPreview);
-        Button btnSalvar = findViewById(R.id.btnSalvar);
-        Button btnCamera = findViewById(R.id.btnCamera);
-        Button btnSelecionarImagem = findViewById(R.id.btnSelecionarImagem);
-        Button btnVoltar = findViewById(R.id.btnVoltar);
-        dbController = new DbController(this);
+        btnSalvar = findViewById(R.id.btnSalvar);
+        btnCamera = findViewById(R.id.btnCamera);
+        btnGaleria = findViewById(R.id.btnGaleria);
+        btnVoltar = findViewById(R.id.btnVoltar);
 
-        db = new ItemController(getApplicationContext());
+        itemController = new ItemController(this);
 
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+        // Status
+        ArrayAdapter<CharSequence> statusAdapter = ArrayAdapter.createFromResource(this,
                 R.array.status_array, android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerStatus.setAdapter(adapter);
+        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerStatus.setAdapter(statusAdapter);
+
+        // Membros - exemplo dinâmico
+        ArrayList<String> membros = new ArrayList<>();
+        membros.add("Desenvolvedor");
+        membros.add("Designer");
+        membros.add("QA");
+        membros.add("Scrum Master");
+
+        ArrayAdapter<String> membroAdapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, membros);
+        membroAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerMembro.setAdapter(membroAdapter);
 
         btnCamera.setOnClickListener(v -> abrirCamera());
-        btnSalvar.setOnClickListener(v -> salvar());
+        btnGaleria.setOnClickListener(v -> abrirGaleria());
+        btnVoltar.setOnClickListener(v -> finish());
 
-        btnSelecionarImagem.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_PICK);
-            intent.setType("image/*");
-            startActivityForResult(Intent.createChooser(intent, "Selecione uma imagem"), PICK_IMAGE_REQUEST);
-
-        });
-
-        btnVoltar.setOnClickListener(v -> {
-            startActivity(new Intent(NovaTarefaActivity.this, MainActivity.class));
-        });
-
+        btnSalvar.setOnClickListener(v -> salvarTarefa());
     }
 
     private void abrirCamera() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        startActivityForResult(intent, 2);
+        startActivityForResult(intent, REQUEST_IMAGE_CAMERA);
+    }
+
+    private void abrirGaleria() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, REQUEST_IMAGE_GALLERY);
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode == RESULT_OK) {
-            if (requestCode == PICK_IMAGE_REQUEST && data != null && data.getData() != null) {
-                Uri imageUri = data.getData();
-                imgPreview.setImageURI(imageUri);
-            } else if (requestCode == CAMERA_REQUEST && data != null && data.getExtras() != null) {
+        if (resultCode == Activity.RESULT_OK && data != null) {
+            if (requestCode == REQUEST_IMAGE_GALLERY) {
+                imagemUri = data.getData();
+                imgPreview.setImageURI(imagemUri);
+            } else if (requestCode == REQUEST_IMAGE_CAMERA && data.getExtras() != null) {
                 Bitmap foto = (Bitmap) data.getExtras().get("data");
                 imgPreview.setImageBitmap(foto);
-                Uri uri = getImageUri(foto);
+                imagemUri = getImageUri(foto);
             }
         }
     }
@@ -91,14 +101,15 @@ public class NovaTarefaActivity extends AppCompatActivity {
     private Uri getImageUri(Bitmap bitmap) {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
-        String path = MediaStore.Images.Media.insertImage(getContentResolver(), bitmap, "FotoTarefa", null);
+        String path = MediaStore.Images.Media.insertImage(getContentResolver(), bitmap, "TarefaFoto", null);
         return Uri.parse(path);
     }
 
-    private void salvar() {
+    private void salvarTarefa() {
         String titulo = edtTitulo.getText().toString().trim();
         String descricao = edtDescricao.getText().toString().trim();
         String status = spinnerStatus.getSelectedItem().toString();
+        String membro = spinnerMembro.getSelectedItem().toString();
         String uri = imagemUri != null ? imagemUri.toString() : "";
 
         if (titulo.isEmpty()) {
@@ -106,13 +117,14 @@ public class NovaTarefaActivity extends AppCompatActivity {
             return;
         }
 
-        Item i = new Item();
-        i.titulo = titulo;
-        i.descricao = descricao;
-        i.status = status;
-        i.imagemUri = uri;
+        Item item = new Item();
+        item.setTitulo(titulo);
+        item.setDescricao(descricao);
+        item.setStatus(status);
+        item.setMembro(membro);
+        item.setImagemUri(uri);
 
-        dbController.inserir(i);
+        itemController.inserir(item);
         Toast.makeText(this, "Tarefa salva!", Toast.LENGTH_SHORT).show();
         finish();
     }

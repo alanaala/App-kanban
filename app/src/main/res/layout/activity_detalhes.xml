@@ -1,65 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp">
 
     <LinearLayout
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-
-    <EditText
-        android:id="@+id/edtTitulo"
+        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/t_tulo"
-        tools:ignore="TouchTargetSizeCheck" />
+        android:gravity="center_horizontal">
 
-    <EditText
-        android:id="@+id/edtDescricao"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:hint="@string/descri_o"
-        tools:ignore="TouchTargetSizeCheck" />
+        <EditText
+            android:id="@+id/edtTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Título"
+            android:padding="12dp"/>
 
-    <Spinner
-        android:id="@+id/spinnerMembro"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        tools:ignore="TouchTargetSizeCheck" />
+        <EditText
+            android:id="@+id/edtDescricao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Descrição"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"/>
 
-    <Spinner
-        android:id="@+id/spinnerStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        tools:ignore="TouchTargetSizeCheck" />
+        <Spinner
+            android:id="@+id/spinnerStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
 
-    <ImageView
-    android:id="@+id/imgPreview"
-    android:layout_width="match_parent"
-    android:layout_height="200dp"
-    android:layout_marginTop="8dp"
-    android:scaleType="centerCrop"/>
+        <Spinner
+            android:id="@+id/spinnerMembro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
 
-<Button
-    android:id="@+id/btnSalvar"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="@string/salvar"
-    android:layout_marginTop="12dp"/>
+        <ImageView
+            android:id="@+id/imgPreview"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="12dp"
+            android:src="@drawable/ic_baseline_note_24"
+            android:scaleType="centerCrop" />
 
-<Button
-    android:id="@+id/btnExcluir"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="@string/excluir"
-    android:layout_marginTop="8dp"
-    android:backgroundTint="#D32F2F"
-    android:textColor="#FFFFFF"/>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Câmera"/>
+
+            <Button
+                android:id="@+id/btnGaleria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Galeria"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSalvar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Atualizar"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/btnExcluir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Excluir"
+            android:layout_marginTop="8dp"/>
     </LinearLayout>
-</LinearLayout>
+</ScrollView>

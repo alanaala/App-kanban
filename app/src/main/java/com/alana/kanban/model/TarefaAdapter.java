@@ -4,7 +4,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.view.*;
-import android.widget.*;
+import android.widget.ImageView;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.alana.kanban.R;
@@ -12,6 +13,7 @@ import com.alana.kanban.view.DetalhesActivity;
 import java.util.List;
 
 public class TarefaAdapter extends RecyclerView.Adapter<TarefaAdapter.ViewHolder> {
+
     private final List<Item> lista;
     private final Context context;
 
@@ -34,6 +36,20 @@ public class TarefaAdapter extends RecyclerView.Adapter<TarefaAdapter.ViewHolder
         holder.txtTitulo.setText(item.getTitulo());
         holder.txtDescricao.setText(item.getDescricao());
 
+        switch (item.getStatus()) {
+            case "A FAZER":
+                holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.rosa));
+                break;
+            case "EM ANDAMENTO":
+                holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.azul));
+                break;
+            case "CONCLUÍDO":
+                holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.verde));
+                break;
+            default:
+                holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.cinza));
+        }
+
         if (item.getImagemUri() != null && !item.getImagemUri().isEmpty()) {
             holder.imgPreview.setImageURI(Uri.parse(item.getImagemUri()));
         } else {
@@ -47,10 +63,9 @@ public class TarefaAdapter extends RecyclerView.Adapter<TarefaAdapter.ViewHolder
         });
     }
 
+
     @Override
-    public int getItemCount() {
-        return lista.size();
-    }
+    public int getItemCount() { return lista.size(); }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView txtTitulo, txtDescricao;

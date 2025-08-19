@@ -2,18 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name='Orange_1'>#662400</color>
-    <color name='Orange_2'>#B33F00</color>
-    <color name='Orange_3'>#FF6B1A</color>
-    <color name='Blue_1'>#006663</color>
-    <color name='Blue_2'>#00B3AD</color>
+    <color name="rosa">#FFC0CB</color>
+    <color name="azul">#87CEEB</color>
+    <color name="verde">#90EE90</color>
+    <color name="cinza">#E0E0E0</color>
     <color name="blueBackground">#003f7f</color>
-    <color name="darkBlue">#002f5f</color>
-    <color name="orangeButton">#f39c12</color>
-    <color name="pink">#E49BD6</color>
-    <color name="blue">#92CBEB</color>
-    <color name="green">#AED586</color>
-    <color name="black_pink">#D95684</color>
-    <color name="black_blue">#499ADC</color>
-    <color name="black_green">#5ED363</color>
 </resources>
