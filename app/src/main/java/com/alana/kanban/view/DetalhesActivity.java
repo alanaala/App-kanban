@@ -100,7 +100,6 @@ public class DetalhesActivity extends AppCompatActivity {
                 break;
             }
         }
-
         for (int i = 0; i < spinnerMembro.getCount(); i++) {
             if (spinnerMembro.getItemAtPosition(i).toString().equals(item.getMembro())) {
                 spinnerMembro.setSelection(i);
@@ -109,12 +108,19 @@ public class DetalhesActivity extends AppCompatActivity {
         }
 
         if (item.getImagemUri() != null && !item.getImagemUri().isEmpty()) {
-            imagemUri = Uri.parse(item.getImagemUri());
-            imgPreview.setImageURI(imagemUri);
+            try {
+                Uri uri = Uri.parse(item.getImagemUri());
+                Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
+                imgPreview.setImageBitmap(bitmap);
+            } catch (Exception e) {
+                e.printStackTrace();
+                imgPreview.setImageResource(R.drawable.ic_baseline_note_24);
+            }
         } else {
             imgPreview.setImageResource(R.drawable.ic_baseline_note_24);
         }
     }
+
 
     private void abrirCamera() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);

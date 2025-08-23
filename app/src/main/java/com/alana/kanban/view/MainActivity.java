@@ -32,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(MainActivity.this, NovaTarefaActivity.class))
         );
 
-        itemController = new ItemController(getApplicationContext());
+        itemController = new ItemController(this);
     }
 
     @Override

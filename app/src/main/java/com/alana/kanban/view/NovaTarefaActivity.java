@@ -47,7 +47,6 @@ public class NovaTarefaActivity extends AppCompatActivity {
 
         itemController = new ItemController(this);
 
-        // Status
         ArrayAdapter<CharSequence> statusAdapter = ArrayAdapter.createFromResource(this,
                 R.array.status_array, android.R.layout.simple_spinner_item);
         statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.alana.kanban">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -11,22 +13,29 @@
         android:icon="@mipmap/ic_launcher"
         android:label="KanbanApp"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
         <activity
-            android:name=".view.NovaTarefaActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.SplashActivity"
+            android:name="com.alana.kanban.view.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".view.MainActivity" />
-        <activity android:name=".view.DetalhesActivity" />
+
+        <activity
+            android:name="com.alana.kanban.view.MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.alana.kanban.view.NovaTarefaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.alana.kanban.view.DetalhesActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
